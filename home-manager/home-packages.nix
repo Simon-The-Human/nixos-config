@@ -2,162 +2,128 @@
 
 {
   nixpkgs.config.allowUnfree = true;
+  # TODO: выяснить, кто тянет EOL python2; точные версии ломаются при каждом апдейте
   nixpkgs.config.permittedInsecurePackages = [
     "python-2.7.18.8"
     "pnpm-10.29.2"
   ];
 
   home.packages = with pkgs; [
+    # Обёртка над СИСТЕМНЫМ steam: из home-профиля нет 32-битных драйверов и udev-правил
     (writeShellScriptBin "steam" ''
-      exec ${pkgs.steam}/bin/steam -cef-disable-gpu "$@"
+      exec /run/current-system/sw/bin/steam -cef-disable-gpu "$@"
     '')
+
     # Desktop apps
     anki
+    alacritty
+    audacity
     imv
     mpv
     obs-studio
-    # obsidian
     pavucontrol
-    alacritty
-    audacity
-    experimental.telegram-desktop
-    mmctl
-    obs-studio
-    fuzzel
-    xwayland-satellite
-    swaynotificationcenter
-    mpv
-    mindustry-wayland
+    pamixer
     nautilus
-    unstable.luanti
-    zoom-us
     qbittorrent
     libreoffice
-    unstable.freecad-wayland
+    zoom-us
+    vesktop
+    experimental.telegram-desktop
     experimental.yandex-disk
     experimental.yandex-music
-    vesktop
+    experimental.brave
+    (vivaldi.override {
+      proprietaryCodecs = true;
+      enableWidevine = false;
+    })
+    mattermost-desktop
+    mmctl
+    mongodb-compass
+    unstable.freecad-wayland
+    mindustry-wayland
+    unstable.luanti
+    glaxnimate
+
+    # Wayland / niri
+    xwayland-satellite
+    fuzzel
+    waybar
+    mako
+    libnotify
+    wl-clipboard
+    cliphist
+    wtype
+    playerctl
+    unstable.nwg-look
+    polkit_gnome     # агент polkit: без него gparted/virt-manager не смогут авторизоваться
+    xdg-utils
+    grim
+    slurp
+    swappy
+    showmethekey
+    awww
 
     # CLI utils
     bc
     bottom
-    brightnessctl
-    cliphist
+    htop
+    fastfetch
+    microfetch
+    cava
+    fzf
+    fd
+    ripgrep
+    tree
+    wget
+    yt-dlp
+    lux
     ffmpeg
     ffmpegthumbnailer
-    fzf
-    git-graph
-    grimblast
-    htop
-    hyprpicker
-    ntfs3g
     mediainfo
-    microfetch
-    playerctl
-    ripgrep
-    showmethekey
-    silicon
-    udisks
-    ueberzugpp
     unrar
     unzip
-    w3m
-    wget
-    wl-clipboard
-    wtype
-    yt-dlp
     zip
-
-    # Coding stuff
-    allure
-    ansible
-    cachix
-    cmake
-    direnv
-    experimental.emacs
-    experimental.emacsPackages.vterm
-    graphviz
-    jupyter
-    # jetbrains.pycharm-community-src
-    # vscode
-    uv
-    pyenv
-    sqlite
-    vim
-    mermaid-cli
-    racket
-
-    # CLI utils
-    unstable.awscli
-    bluez
-    bluez-tools
-    brightnessctl
-    dig
-    docker-compose
-    cava
     f3
-    fastfetch
-    fd
-    ffmpeg
-    file
-    git
-    htop
-    kafkactl
-    lazygit
-    guestfs-tools
-    lux
-    mediainfo
-    nix-index
-    ntfs3g
+    pwgen
     openssl
     pandoc
-    parted
-    pwgen
     ranger
-    ripgrep
-    scrot
-    systemd
-    openssh
-    unstable.openfortivpn-webview
-    packer
-    awww
-    tree
-    unzip
-    wget
-    yt-dlp
-    experimental.yandex-cloud
-    zip
-    zram-generator
-
-    # GUI utils
-    dmenu
-    feh
-    gromit-mpx
-    imv
-    mako
-    screenkey
-    mongodb-compass
-
-    # Other
+    ueberzugpp
+    w3m
+    silicon
     bemoji
+    git-graph
+    lazygit
+    docker-compose
+    nix-index
     nix-prefetch-scripts
+    cachix
+    direnv
+    nixfmt
+    minikube
+    unstable.awscli
+    experimental.yandex-cloud
+    unstable.openfortivpn-webview
+    kafkactl
+    ansible
+    packer
+    allure
 
-    # WMs and stuff
-    herbstluftwm
-    hyprland
-    hyprcursor
-    seatd
-    polybar
-    waybar
-    xdg-utils
-
-    # Screenshotting
-    grim
-    grimblast
-    slurp
-    flameshot
-    swappy
-
-    # Other
+    # Coding — временно глобально, потом в devShell проектов
+    gcc
+    gnumake
+    cmake
+    libtool
+    python313
+    uv
+    unstable.poetry
+    pyenv
+    jupyter
+    sqlite
+    graphviz
+    mermaid-cli
+    racket
+    emacs
+    emacsPackages.vterm
   ];
 }
