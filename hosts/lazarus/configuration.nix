@@ -4,6 +4,7 @@
   imports = [
     inputs.disko.nixosModules.disko
     ./disko.nix
+    ./zram.nix
     ./hardware-configuration.nix
     ./local-packages.nix
     ./nvidia.nix
