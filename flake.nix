@@ -37,6 +37,10 @@
           hostname = "digital_spirit";
           stateVersion = "26.05";
         }
+        {
+          hostname = "lazarus";
+          stateVersion = "26.05";
+        }
       ];
 
       # Общая функция для создания overlays
