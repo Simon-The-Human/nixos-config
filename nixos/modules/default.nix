@@ -34,7 +34,7 @@
     ./user.nix
     ./virtmanager.nix
     # ./zapret.nix
-    ./xray.nix
+    # ./xray.nix
     ./zram.nix
   ];
 }
