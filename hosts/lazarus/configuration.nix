@@ -16,4 +16,9 @@
   networking.hostName = hostname;
 
   system.stateVersion = stateVersion;
+
+  nix.settings = {
+    max-jobs = 2;
+    cores = 2;
+  };
 }
