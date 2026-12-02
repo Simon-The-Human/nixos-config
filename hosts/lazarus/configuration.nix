@@ -21,4 +21,6 @@
     max-jobs = 2;
     cores = 2;
   };
+
+  boot.kernelPackages = lib.mkForce pkgs.linuxPackages_6_6;
 }
