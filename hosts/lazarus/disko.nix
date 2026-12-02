@@ -92,7 +92,7 @@
                 "/docker" = {
                   mountpoint = "/var/lib/docker";
                   mountOptions = [ "compress=zstd" "noatime" ];
- a               };
+                };
                 "/libvirt" = {
                   mountpoint = "/var/lib/libvirt";
                   # nodatacow критичен для qemu/libvirt, чтобы не фрагментировать qcow2/raw образы
