@@ -58,25 +58,7 @@
               subvolumes = {
                 "/root" = {
                   mountpoint = "/";
-                };
-                "/nix" = {
-                  mountpoint = "/nix";
                   mountOptions = [ "compress=zstd" "noatime" ];
-                };
-                "/var" = {
-                  mountpoint = "/var";
-                };
-                "/home" = {
-                  mountpoint = "/home";
-                  mountOptions = [ "compress=zstd" "noatime" ];
-                };
-                "/docker" = {
-                  mountpoint = "/var/lib/docker";
-                  mountOptions = [ "compress=zstd" "noatime" ];
-                };
-                "/libvirt" = {
-                  mountpoint = "/var/lib/libvirt";
-                  mountOptions = [ "compress=zstd" "noatime" "nodatacow" ];
                 };
               };
             };
