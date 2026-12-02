@@ -2,7 +2,6 @@
   disko.devices = {
     disk = {
       nvme = {
-        type = "div"; # Опечатка в уме, ниже правильно: type = "disk";
         type = "disk";
         device = "/dev/disk/by-id/nvme-ADATA_SX6000LNP_2J0220009729";
         content = {
