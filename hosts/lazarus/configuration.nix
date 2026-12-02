@@ -1,4 +1,4 @@
-{ inputs, pkgs, stateVersion, hostname, ... }:
+{ inputs, pkgs, lib, stateVersion, hostname, ... }:
 
 {
   imports = [
