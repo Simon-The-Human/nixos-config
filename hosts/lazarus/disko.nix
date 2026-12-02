@@ -1,9 +1,9 @@
 {
   disko.devices = {
     disk = {
-      nvme = {
+      sda = {
         type = "disk";
-        device = "/dev/disk/by-id/nvme-ADATA_SX6000LNP_2J0220009729";
+        device = "/dev/disk/by-id/ata-ADATA_SU650_2N17292NJ6J7";
         content = {
           type = "gpt";
           partitions = {
@@ -17,34 +17,6 @@
                 mountOptions = [ "umask=0077" ];
               };
             };
-            root = {
-              size = "100%";
-              content = {
-                type = "btrfs";
-                extraArgs = [ "-f" ];
-                subvolumes = {
-                  "/root" = {
-                    mountpoint = "/";
-                  };
-                  "/nix" = {
-                    mountpoint = "/nix";
-                    mountOptions = [ "compress=zstd" "noatime" ];
-                  };
-                  "/var" = {
-                    mountpoint = "/var";
-                  };
-                };
-              };
-            };
-          };
-        };
-        };
-      sda = {
-        type = "disk";
-        device = "/dev/disk/by-id/ata-ADATA_SU650_2N17292NJ6J7";
-        content = {
-          type = "gpt";
-          partitions = {
             pv = {
               size = "100%";
               type = "8E00"; # Linux LVM
@@ -78,12 +50,22 @@
       storage_vg = {
         type = "lvm_vg";
         lvs = {
-          data = {
+          root = {
             size = "100%FREE";
             content = {
               type = "btrfs";
               extraArgs = [ "-f" ];
               subvolumes = {
+                "/root" = {
+                  mountpoint = "/";
+                };
+                "/nix" = {
+                  mountpoint = "/nix";
+                  mountOptions = [ "compress=zstd" "noatime" ];
+                };
+                "/var" = {
+                  mountpoint = "/var";
+                };
                 "/home" = {
                   mountpoint = "/home";
                   mountOptions = [ "compress=zstd" "noatime" ];
@@ -94,7 +76,6 @@
                 };
                 "/libvirt" = {
                   mountpoint = "/var/lib/libvirt";
-                  # nodatacow критичен для qemu/libvirt, чтобы не фрагментировать qcow2/raw образы
                   mountOptions = [ "compress=zstd" "noatime" "nodatacow" ];
                 };
               };
