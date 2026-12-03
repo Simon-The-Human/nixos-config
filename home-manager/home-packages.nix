@@ -123,7 +123,7 @@
     graphviz
     mermaid-cli
     racket
-    emacs
-    emacsPackages.vterm
+    experimental.emacs
+    experimental.emacsPackages.vterm
   ];
 }
