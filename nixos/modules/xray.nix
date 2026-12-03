@@ -75,7 +75,7 @@ in
     # первый адрес (Warframe не видит серверов DE и игроков), и конфиг с TUN
     # даже не проходит проверку при сборке. Свежий Xray — из отдельного входа
     # флейка nixpkgs-xray (оверлей xray-new), остальной unstable не трогаем.
-    package = pkgs.nixpkgs-unstable.xray;
+    package = pkgs.unstable.xray;
 
     settings = {
       log.loglevel = "info";

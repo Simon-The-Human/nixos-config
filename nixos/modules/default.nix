@@ -22,7 +22,7 @@
     ./nix.nix
     ./nix-ld.nix
     ./openssh.nix
-    ./openvpn.nix
+    # ./openvpn.nix
     # ./resolved.nix
     ./steam.nix
     ./sound.nix
@@ -34,7 +34,7 @@
     ./user.nix
     ./virtmanager.nix
     # ./zapret.nix
-    # ./xray.nix
+    ./xray.nix
     # ./zram.nix
   ];
 }
