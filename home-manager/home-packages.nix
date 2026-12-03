@@ -101,7 +101,7 @@
     direnv
     nixfmt
     minikube
-    unstable.awscli
+    # unstable.awscli
     experimental.yandex-cloud
     unstable.openfortivpn-webview
     kafkactl
@@ -114,7 +114,7 @@
     gnumake
     cmake
     libtool
-    python313
+    # python313
     uv
     unstable.poetry
     pyenv
