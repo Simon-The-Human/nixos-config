@@ -59,6 +59,7 @@ let
     "domain:giga.chat"
     "domain:gazelkin.com"
     "domain:hexlet.io"
+    "domain:habr.com"
     "keyword:arenadata"
     "keyword:adsw"
     "keyword:yandex"
