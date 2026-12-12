@@ -55,7 +55,7 @@
     wtype
     playerctl
     unstable.nwg-look
-    polkit_gnome     # агент polkit: без него gparted/virt-manager не смогут авторизоваться
+    polkit_gnome # агент polkit: без него gparted/virt-manager не смогут авторизоваться
     xdg-utils
     grim
     slurp
